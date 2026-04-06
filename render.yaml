@@ -1,0 +1,39 @@
+services:
+  # Type of service
+  type: web
+  
+  # Name of your service
+  name: orbit-key-validator
+  
+  # Runtime environment
+  runtime: python
+  
+  # Build command
+  buildCommand: pip install -r requirements.txt
+  
+  # Start command
+  startCommand: python simple_key_api.py
+  
+  # Environment variables
+  envVars:
+    - key: PORT
+      value: 10000
+    - key: FLASK_ENV
+      value: production
+  
+  # Health check path
+  healthCheckPath: /api/health
+  
+  # Auto-deploy from git
+  repo: https://github.com/yourusername/orbit-key-validator.git
+  branch: main
+  
+  # Instance size (can be upgraded)
+  instanceType: basic
+  
+  # Auto-scaling
+  autoDeploy: true
+  
+  # Add custom domain (optional)
+  domains:
+    - keys.yourdomain.com

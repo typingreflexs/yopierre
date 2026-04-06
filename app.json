@@ -1,0 +1,27 @@
+{
+  "name": "ORBIT Key Validator",
+  "description": "Commercial key validation API for ORBIT products",
+  "repository": "https://github.com/yourusername/orbit-key-validator",
+  "logo": "https://cdn.iconscout.com/icon/free/png-256/key-262-475193.png",
+  "keywords": ["api", "validation", "keys", "security", "orbit"],
+  "website": "https://yourdomain.com",
+  "success_url": "/api/health",
+  "env": {
+    "PORT": "10000",
+    "FLASK_ENV": "production"
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/python"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "python simple_key_api.py"
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
